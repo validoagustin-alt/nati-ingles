@@ -891,11 +891,11 @@
           </article>
           <div class="answer-area" id="answerArea"></div>
           <div class="actions">
-            <button class="btn" id="checkBtn" type="button">Verificar</button>
+            <button class="btn" id="checkBtn" type="button">Responder</button>
             <button class="btn secondary" id="clearBtn" type="button">Apagar</button>
-            <button class="btn coral" id="nextBtn" type="button" disabled>Próximo</button>
+            <button class="btn coral" id="nextBtn" type="button" disabled hidden>Próximo</button>
           </div>
-          <div class="feedback" id="feedback">Escolha uma resposta e toque em "Verificar".</div>
+          <div class="feedback" id="feedback">Escolha ou escreva uma resposta e toque em "Responder".</div>
           <div class="phrase-card">
             <strong>Frase para praticar em voz alta</strong>
             <span id="practicePhrase"></span>
@@ -1869,8 +1869,9 @@
       instruction.textContent = exercise.instruction;
       practicePhrase.textContent = exercise.phrase;
       feedback.className = "feedback";
-      feedback.textContent = "Escolha uma resposta e toque em \"Verificar\".";
+      feedback.textContent = "Escolha ou escreva uma resposta e toque em \"Responder\".";
       nextBtn.disabled = true;
+      nextBtn.hidden = true;
       checkBtn.disabled = false;
       clearBtn.disabled = false;
 
@@ -1953,7 +1954,7 @@
 
       if (isCorrect()) {
         feedback.className = "feedback good";
-        feedback.textContent = exercise.success;
+        feedback.textContent = `${exercise.success} Clique em "Próximo" quando estiver pronta.`;
         if (!progress.categories[currentCategory].answered[currentExercise]) {
           progress.categories[currentCategory].answered[currentExercise] = true;
           progress.categories[currentCategory].score += 1;
@@ -1966,15 +1967,25 @@
         totalStat.textContent = `${totalScore()} / ${totalExercises()}`;
         progressBar.style.width = `${((currentExercise + 1) / getCategory().exercises.length) * 100}%`;
         nextBtn.disabled = false;
+        nextBtn.hidden = false;
         checkBtn.disabled = true;
         clearBtn.disabled = true;
         renderCategories();
         return;
       }
 
+      const correctAnswer = getCorrectAnswerText(exercise);
+      const endMark = /[.!?]$/.test(correctAnswer) ? "" : ".";
       feedback.className = "feedback bad";
-      feedback.textContent = `Quase. ${exercise.help}`;
+      feedback.textContent = `Incorreto. O correto é: ${correctAnswer}${endMark} ${exercise.help}`;
       markChoiceOptions();
+    }
+
+    function getCorrectAnswerText(exercise) {
+      if (exercise.answer) return exercise.answer;
+      if (exercise.phrase) return exercise.phrase;
+      if (exercise.accepted && exercise.accepted.length) return exercise.accepted[0];
+      return "";
     }
 
     function markChoiceOptions() {
@@ -1991,8 +2002,9 @@
       selected = "";
       builtWords = [];
       feedback.className = "feedback";
-      feedback.textContent = "Escolha uma resposta e toque em \"Verificar\".";
+      feedback.textContent = "Escolha ou escreva uma resposta e toque em \"Responder\".";
       nextBtn.disabled = true;
+      nextBtn.hidden = true;
 
       if (exercise.type === "choice") {
         answerArea.querySelectorAll(".option").forEach(option => option.classList.remove("selected", "correct", "wrong"));
