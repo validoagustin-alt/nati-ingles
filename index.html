@@ -1,0 +1,2113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nati English Club</title>
+  <style>
+    :root {
+      --cream: #fff8e8;
+      --mint: #dff8ef;
+      --sky: #dff3ff;
+      --rose: #ffe5ee;
+      --sun: #ffd166;
+      --coral: #ff6b6b;
+      --teal: #0f9f8f;
+      --blue: #2563eb;
+      --navy: #183153;
+      --ink: #243044;
+      --muted: #65738b;
+      --green: #28a745;
+      --red: #e5484d;
+      --card: rgba(255, 255, 255, 0.94);
+      --line: rgba(24, 49, 83, 0.13);
+      --shadow: 0 18px 42px rgba(24, 49, 83, 0.16);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, rgba(255, 248, 232, 0.95) 0 22%, transparent 22% 100%),
+        linear-gradient(45deg, transparent 0 78%, rgba(223, 248, 239, 0.9) 78% 100%),
+        linear-gradient(180deg, var(--sky), #fffdf4 45%, var(--rose));
+      overflow-x: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 42px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 22px;
+      align-items: center;
+      min-height: 300px;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.6));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -28px;
+      height: 96px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 44px, rgba(255, 255, 255, 0.28) 44px 48px),
+        linear-gradient(180deg, #65cf83, #43b96b);
+      border-radius: 50% 50% 0 0 / 36% 36% 0 0;
+    }
+
+    .hero-copy,
+    .study-scene {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #7b4e00;
+      background: #fff1b8;
+      font-size: 0.88rem;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(255, 177, 66, 0.18);
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      color: var(--navy);
+      font-size: clamp(2.25rem, 5vw, 4.6rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 0;
+      color: #43536c;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      color: #fff;
+      background: var(--blue);
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.23);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 24px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn.secondary {
+      color: var(--navy);
+      background: #fff;
+      border: 2px solid rgba(24, 49, 83, 0.12);
+      box-shadow: none;
+    }
+
+    .btn.coral {
+      background: var(--coral);
+      box-shadow: 0 10px 20px rgba(255, 107, 107, 0.22);
+    }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      border: 2px solid rgba(24, 49, 83, 0.12);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.88);
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .sound-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+    }
+
+    .study-scene {
+      min-height: 250px;
+      border: 5px solid rgba(255, 255, 255, 0.72);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #8bdcff 0 50%, #ffe9a6 50% 100%);
+      overflow: hidden;
+    }
+
+    .scene-sun {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      top: 22px;
+      right: 24px;
+      border-radius: 50%;
+      background: #ffdd61;
+      box-shadow: 0 0 0 12px rgba(255, 221, 97, 0.18);
+    }
+
+    .desk {
+      position: absolute;
+      left: 50%;
+      bottom: 34px;
+      width: 260px;
+      height: 82px;
+      transform: translateX(-50%);
+      border-radius: 18px;
+      background: #ffb45c;
+      border: 5px solid #d97829;
+      box-shadow: inset 0 -12px 0 rgba(132, 62, 17, 0.12);
+    }
+
+    .desk::before,
+    .desk::after {
+      content: "";
+      position: absolute;
+      bottom: -46px;
+      width: 24px;
+      height: 48px;
+      border-radius: 10px;
+      background: #8f5329;
+    }
+
+    .desk::before {
+      left: 42px;
+    }
+
+    .desk::after {
+      right: 42px;
+    }
+
+    .book {
+      position: absolute;
+      left: 42px;
+      top: -42px;
+      width: 92px;
+      height: 62px;
+      border-radius: 10px 4px 4px 10px;
+      background: #fff;
+      border: 4px solid #2b6eea;
+      transform: rotate(-7deg);
+    }
+
+    .book::after {
+      content: "ABC";
+      position: absolute;
+      inset: 15px 0 auto;
+      color: #2b6eea;
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .pencil {
+      position: absolute;
+      right: 42px;
+      top: -24px;
+      width: 110px;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffd166 0 72%, #f7f0df 72% 84%, #183153 84% 100%);
+      transform: rotate(12deg);
+    }
+
+    .notebook {
+      position: absolute;
+      left: 50%;
+      bottom: 112px;
+      width: 132px;
+      height: 96px;
+      transform: translateX(-50%);
+      border-radius: 14px;
+      background:
+        repeating-linear-gradient(180deg, transparent 0 17px, rgba(37, 99, 235, 0.16) 17px 19px),
+        #fff;
+      border: 4px solid #ff6b9a;
+      box-shadow: 0 12px 0 rgba(24, 49, 83, 0.08);
+    }
+
+    .notebook::before {
+      content: "Nati";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 25px;
+      color: var(--navy);
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--card);
+      box-shadow: 0 10px 24px rgba(24, 49, 83, 0.08);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      margin-top: 5px;
+      color: var(--navy);
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .menu,
+    .exercise-card {
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .menu {
+      position: sticky;
+      top: 14px;
+      padding: 16px;
+    }
+
+    .menu-title {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .category-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .category-btn {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      border: 2px solid #e3edff;
+      border-radius: 16px;
+      padding: 10px;
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .category-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(37, 99, 235, 0.48);
+    }
+
+    .category-btn.active {
+      border-color: rgba(255, 107, 107, 0.65);
+      background: #fff6f6;
+    }
+
+    .category-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      color: #fff;
+      background: var(--category-color);
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    .category-name {
+      overflow: hidden;
+      color: var(--navy);
+      font-weight: 900;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .category-meta {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    .category-score {
+      min-width: 42px;
+      border-radius: 999px;
+      padding: 6px 8px;
+      color: var(--navy);
+      background: #eef5ff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .exercise-card {
+      min-height: 590px;
+      padding: 24px;
+      scroll-margin-top: 16px;
+    }
+
+    .topline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .level-pill,
+    .question-count {
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 900;
+    }
+
+    .level-pill {
+      color: #7b4e00;
+      background: #fff1b8;
+    }
+
+    .question-count {
+      color: var(--muted);
+      background: #f4f8ff;
+    }
+
+    .progress {
+      height: 13px;
+      margin-bottom: 22px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e9f1ff;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--coral), var(--sun), var(--teal));
+      transition: width 0.3s ease;
+    }
+
+    .prompt {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 245, 250, 0.82)),
+        linear-gradient(90deg, transparent, rgba(223, 248, 239, 0.7));
+    }
+
+    .picture {
+      display: grid;
+      place-items: center;
+      width: 100px;
+      height: 100px;
+      border: 2px solid #dce8ff;
+      border-radius: 22px;
+      color: #fff;
+      background: var(--category-color);
+      font-size: 1.05rem;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: inset 0 -10px 0 rgba(24, 49, 83, 0.12);
+    }
+
+    .prompt h2 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      line-height: 1.08;
+    }
+
+    .instruction {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.42;
+    }
+
+    .answer-area {
+      margin-top: 22px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .option {
+      min-height: 70px;
+      border: 2px solid #dce8ff;
+      border-radius: 16px;
+      padding: 14px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(24, 49, 83, 0.07);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option:hover {
+      transform: translateY(-1px);
+      border-color: rgba(37, 99, 235, 0.48);
+    }
+
+    .option.selected {
+      border-color: var(--blue);
+      background: #edf5ff;
+    }
+
+    .option.correct {
+      border-color: var(--green);
+      background: #eaf8ee;
+    }
+
+    .option.wrong {
+      border-color: var(--red);
+      background: #fff0f0;
+    }
+
+    .typed-answer {
+      display: grid;
+      gap: 10px;
+      max-width: 620px;
+    }
+
+    .typed-answer label {
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .typed-answer input {
+      width: 100%;
+      border: 2px solid #dce8ff;
+      border-radius: 16px;
+      padding: 15px 16px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 1.08rem;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .typed-answer input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .sentence-box {
+      min-height: 62px;
+      padding: 14px;
+      border: 2px dashed #bcd2ff;
+      border-radius: 16px;
+      color: var(--navy);
+      background: #f7fbff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .word-chip {
+      border: 2px solid #dce8ff;
+      border-radius: 999px;
+      padding: 10px 13px;
+      color: var(--navy);
+      background: #fff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .word-chip.used {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 22px;
+    }
+
+    .feedback {
+      min-height: 64px;
+      margin-top: 18px;
+      padding: 15px;
+      border: 2px solid transparent;
+      border-radius: 18px;
+      color: #42536f;
+      background: #f4f8ff;
+      font-weight: 900;
+      line-height: 1.36;
+    }
+
+    .feedback.good {
+      border-color: rgba(40, 167, 69, 0.38);
+      color: #1f7137;
+      background: #eaf8ee;
+    }
+
+    .feedback.bad {
+      border-color: rgba(229, 72, 77, 0.34);
+      color: #9d2424;
+      background: #fff0f0;
+    }
+
+    .phrase-card {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      color: #fff;
+      background: var(--navy);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .phrase-card strong {
+      display: block;
+      margin-bottom: 7px;
+      color: #ffdd61;
+    }
+
+    .finish {
+      display: none;
+      min-height: 500px;
+      text-align: center;
+      padding: 34px 18px;
+    }
+
+    .finish.show {
+      display: grid;
+      place-items: center;
+    }
+
+    .finish-inner {
+      max-width: 720px;
+    }
+
+    .finish-icon {
+      display: grid;
+      place-items: center;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 32px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--sun), var(--coral));
+      font-size: 2.5rem;
+      font-weight: 900;
+      box-shadow: 0 16px 30px rgba(255, 107, 107, 0.22);
+    }
+
+    .finish h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.05;
+    }
+
+    .finish p {
+      max-width: 650px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .proud-message {
+      display: inline-block;
+      margin: 10px 0 24px;
+      border-radius: 20px;
+      padding: 16px 18px;
+      color: var(--navy);
+      background: #fff1b8;
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(255, 177, 66, 0.18);
+    }
+
+    .confetti-layer {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -20px;
+      width: 11px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--piece-color);
+      animation: fall 980ms ease-out forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(100vh) rotate(560deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        position: static;
+      }
+
+      .category-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 590px) {
+      .app {
+        width: min(100% - 18px, 1180px);
+        padding-top: 10px;
+      }
+
+      .hero,
+      .exercise-card {
+        padding: 16px;
+        border-radius: 20px;
+      }
+
+      .study-scene {
+        min-height: 220px;
+      }
+
+      .prompt {
+        grid-template-columns: 1fr;
+      }
+
+      .picture {
+        width: 86px;
+        height: 86px;
+      }
+
+      .options,
+      .category-list,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero" aria-label="Nati English Club">
+      <div class="hero-copy">
+        <span class="eyebrow">Inglês feito para a Nati</span>
+        <h1>Nati English Club</h1>
+        <p class="subtitle">Uma prática bonita e divertida para aprender inglês com perguntas, respostas, verbos, gramática e vocabulário. Cada categoria tem 10 exercícios curtos.</p>
+        <div class="hero-actions">
+          <a class="btn" id="startBtn" href="#practice">Começar</a>
+          <button class="btn secondary" id="resetBtn" type="button">Reiniciar tudo</button>
+          <label class="sound-toggle">
+            <input id="soundToggle" type="checkbox" checked>
+            Som
+          </label>
+        </div>
+      </div>
+      <div class="study-scene" aria-hidden="true">
+        <div class="scene-sun"></div>
+        <div class="notebook"></div>
+        <div class="desk">
+          <div class="book"></div>
+          <div class="pencil"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Progresso geral">
+      <div class="stat">
+        <div class="stat-label">Categoria</div>
+        <div class="stat-value" id="categoryStat">Perguntas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Exercício</div>
+        <div class="stat-value" id="exerciseStat">1 / 10</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Estrelas</div>
+        <div class="stat-value" id="scoreStat">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Total</div>
+        <div class="stat-value" id="totalStat">0 / 70</div>
+      </div>
+    </section>
+
+    <section class="main" id="practice">
+      <aside class="menu" aria-label="Menu de categorias">
+        <h2 class="menu-title">Menu de estudo</h2>
+        <div class="category-list" id="categoryList"></div>
+      </aside>
+
+      <section class="exercise-card" aria-live="polite">
+        <div id="exerciseView">
+          <div class="topline">
+            <div class="pill-row">
+              <span class="level-pill" id="categoryPill">Perguntas</span>
+              <span class="question-count" id="questionCount">1 de 10</span>
+            </div>
+            <button class="btn secondary" id="listenBtn" type="button">Ouvir frase</button>
+          </div>
+          <div class="progress" aria-label="Barra de progresso">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <article class="prompt">
+            <div class="picture" id="picture" aria-hidden="true">ASK</div>
+            <div>
+              <h2 id="questionTitle"></h2>
+              <p class="instruction" id="instruction"></p>
+            </div>
+          </article>
+          <div class="answer-area" id="answerArea"></div>
+          <div class="actions">
+            <button class="btn" id="checkBtn" type="button">Verificar</button>
+            <button class="btn secondary" id="clearBtn" type="button">Apagar</button>
+            <button class="btn coral" id="nextBtn" type="button" disabled>Próximo</button>
+          </div>
+          <div class="feedback" id="feedback">Escolha uma resposta e toque em "Verificar".</div>
+          <div class="phrase-card">
+            <strong>Frase para praticar em voz alta</strong>
+            <span id="practicePhrase"></span>
+          </div>
+        </div>
+
+        <div class="finish" id="finishView">
+          <div class="finish-inner">
+            <div class="finish-icon">OK</div>
+            <h2 id="finishTitle">Categoria completa</h2>
+            <p id="finishText"></p>
+            <div class="proud-message">Nati, teu pai esta muito orgulhoso de você!</div>
+            <div class="hero-actions" style="justify-content: center;">
+              <button class="btn" id="nextCategoryBtn" type="button">Próxima categoria</button>
+              <button class="btn secondary" id="repeatCategoryBtn" type="button">Repetir categoria</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script>
+    const categories = [
+      {
+        id: "questions",
+        name: "Hacer preguntas",
+        shortName: "Perguntas",
+        icon: "ASK",
+        color: "#2563eb",
+        intro: "Aprender a formar perguntas úteis em inglês.",
+        exercises: [
+          {
+            title: "Perguntar o nome",
+            instruction: "Qual pergunta significa: Qual é o seu nome?",
+            type: "choice",
+            options: ["What is your name?", "Where is your name?", "Who are my name?", "How name you?"],
+            answer: "What is your name?",
+            success: "Muito bem. Começamos perguntas com 'What' para perguntar sobre uma coisa.",
+            help: "A pergunta correta é: What is your name?",
+            phrase: "What is your name?"
+          },
+          {
+            title: "Perguntar a idade",
+            instruction: "Complete: How old ___ you?",
+            type: "choice",
+            options: ["are", "is", "am", "do"],
+            answer: "are",
+            success: "Perfeito. Com 'you', usamos 'are'.",
+            help: "A frase é: How old are you?",
+            phrase: "How old are you?"
+          },
+          {
+            title: "Perguntar onde fica",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["the", "Where", "library?", "is"],
+            answer: "Where is the library?",
+            success: "Excelente. 'Where is...' ajuda a encontrar lugares.",
+            help: "Ordem correta: Where is the library?",
+            phrase: "Where is the library?"
+          },
+          {
+            title: "Perguntar o preço",
+            instruction: "Escreva em inglês: Quanto custa?",
+            type: "text",
+            placeholder: "Escreva a pergunta",
+            accepted: ["how much is it", "how much is this", "how much does it cost"],
+            success: "Ótimo. Essa pergunta é muito útil em lojas.",
+            help: "Pode escrever: How much is it?",
+            phrase: "How much is it?"
+          },
+          {
+            title: "Pedir permissão",
+            instruction: "Qual pergunta é mais educada para pedir para ir ao banheiro?",
+            type: "choice",
+            options: ["Can I go to the bathroom, please?", "I bathroom now.", "Where bathroom I?", "Can bathroom go?"],
+            answer: "Can I go to the bathroom, please?",
+            success: "Muito bom. 'Can I...' é perfeito para pedir permissão.",
+            help: "Use: Can I go to the bathroom, please?",
+            phrase: "Can I go to the bathroom, please?"
+          },
+          {
+            title: "Perguntar a hora",
+            instruction: "Complete: What time ___ it?",
+            type: "choice",
+            options: ["is", "are", "do", "am"],
+            answer: "is",
+            success: "Correto. Para perguntar a hora dizemos: What time is it?",
+            help: "A pergunta correta é: What time is it?",
+            phrase: "What time is it?"
+          },
+          {
+            title: "Perguntar sobre comida",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["like", "Do", "pizza?", "you"],
+            answer: "Do you like pizza?",
+            success: "Boa! Perguntas no presente com 'you' costumam começar com 'Do'.",
+            help: "Ordem correta: Do you like pizza?",
+            phrase: "Do you like pizza?"
+          },
+          {
+            title: "Perguntar de onde é",
+            instruction: "Qual frase significa: De onde você é?",
+            type: "choice",
+            options: ["Where are you from?", "What are you from?", "When are you from?", "Where is from you?"],
+            answer: "Where are you from?",
+            success: "Muito bem. 'From' indica origem.",
+            help: "Use: Where are you from?",
+            phrase: "Where are you from?"
+          },
+          {
+            title: "Perguntar o dia",
+            instruction: "Escreva em inglês: Que dia é hoje?",
+            type: "text",
+            placeholder: "Escreva a pergunta",
+            accepted: ["what day is it today", "what day is today"],
+            success: "Perfeito. Essa pergunta aparece bastante na escola.",
+            help: "Uma resposta boa é: What day is it today?",
+            phrase: "What day is it today?"
+          },
+          {
+            title: "Perguntar sobre rotina",
+            instruction: "Qual pergunta está correta?",
+            type: "choice",
+            options: ["Do you study English every day?", "Does you study English every day?", "Are you study English every day?", "You do study English every day?"],
+            answer: "Do you study English every day?",
+            success: "Arrasou. Com 'you' no presente, a pergunta começa com 'Do'.",
+            help: "A correta é: Do you study English every day?",
+            phrase: "Do you study English every day?"
+          }
+        ]
+      },
+      {
+        id: "answers",
+        name: "Saber responder",
+        shortName: "Respostas",
+        icon: "ANS",
+        color: "#0f9f8f",
+        intro: "Praticar respostas curtas, claras e naturais.",
+        exercises: [
+          {
+            title: "Responder o nome",
+            instruction: "Qual resposta combina com: What is your name?",
+            type: "choice",
+            options: ["My name is Nati.", "I am eleven years.", "I like blue.", "It is Monday."],
+            answer: "My name is Nati.",
+            success: "Isso. Para responder o nome: My name is...",
+            help: "Responda: My name is Nati.",
+            phrase: "My name is Nati."
+          },
+          {
+            title: "Responder a idade",
+            instruction: "Complete: I ___ eleven years old.",
+            type: "choice",
+            options: ["am", "is", "are", "do"],
+            answer: "am",
+            success: "Correto. Com 'I', usamos 'am'.",
+            help: "A frase é: I am eleven years old.",
+            phrase: "I am eleven years old."
+          },
+          {
+            title: "Responder de onde é",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["from", "I", "Brazil.", "am"],
+            answer: "I am from Brazil.",
+            success: "Muito bem. 'I am from...' fala sobre origem.",
+            help: "Ordem correta: I am from Brazil.",
+            phrase: "I am from Brazil."
+          },
+          {
+            title: "Responder gosto",
+            instruction: "Escreva em inglês: Eu gosto de música.",
+            type: "text",
+            placeholder: "Escreva a resposta",
+            accepted: ["i like music"],
+            success: "Ótimo. 'I like...' é simples e muito usado.",
+            help: "Escreva: I like music.",
+            phrase: "I like music."
+          },
+          {
+            title: "Responder sim",
+            instruction: "Qual resposta curta combina com: Do you like English?",
+            type: "choice",
+            options: ["Yes, I do.", "Yes, I am.", "Yes, I is.", "Yes, do I."],
+            answer: "Yes, I do.",
+            success: "Excelente. Pergunta com 'Do' responde com 'do'.",
+            help: "A resposta curta correta é: Yes, I do.",
+            phrase: "Yes, I do."
+          },
+          {
+            title: "Responder não",
+            instruction: "Qual resposta curta está correta?",
+            type: "choice",
+            options: ["No, I don't.", "No, I am not like.", "No, I doesn't.", "No, don't I."],
+            answer: "No, I don't.",
+            success: "Isso. 'Don't' é a forma curta de 'do not'.",
+            help: "Use: No, I don't.",
+            phrase: "No, I don't."
+          },
+          {
+            title: "Dizer que não sabe",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["don't", "know.", "I"],
+            answer: "I don't know.",
+            success: "Muito bom. Frase curta e muito útil.",
+            help: "Ordem correta: I don't know.",
+            phrase: "I don't know."
+          },
+          {
+            title: "Dizer que entendeu",
+            instruction: "Escreva em inglês: Eu entendo.",
+            type: "text",
+            placeholder: "Escreva a resposta",
+            accepted: ["i understand"],
+            success: "Perfeito. 'Understand' significa entender.",
+            help: "Escreva: I understand.",
+            phrase: "I understand."
+          },
+          {
+            title: "Responder sobre sentimento",
+            instruction: "Qual resposta combina com: How are you?",
+            type: "choice",
+            options: ["I'm fine, thank you.", "I'm eleven thank you.", "I'm from fine.", "I'm Monday."],
+            answer: "I'm fine, thank you.",
+            success: "Muito bem. Resposta natural e educada.",
+            help: "Use: I'm fine, thank you.",
+            phrase: "I'm fine, thank you."
+          },
+          {
+            title: "Responder sobre rotina",
+            instruction: "Complete: I study English ___ school.",
+            type: "choice",
+            options: ["at", "on", "in the Sunday", "to"],
+            answer: "at",
+            success: "Correto. Dizemos 'at school'.",
+            help: "A frase é: I study English at school.",
+            phrase: "I study English at school."
+          }
+        ]
+      },
+      {
+        id: "verbs",
+        name: "Verbos presente e passado",
+        shortName: "Verbos",
+        icon: "VERB",
+        color: "#ff6b6b",
+        intro: "Entender ações no presente e no passado.",
+        exercises: [
+          {
+            title: "Play no presente",
+            instruction: "Complete: I ___ soccer on Saturdays.",
+            type: "choice",
+            options: ["play", "played", "plays", "playing"],
+            answer: "play",
+            success: "Certo. Com 'I' no presente usamos o verbo base.",
+            help: "A resposta correta é: play.",
+            phrase: "I play soccer on Saturdays."
+          },
+          {
+            title: "Play no passado",
+            instruction: "Complete: Yesterday, I ___ soccer.",
+            type: "choice",
+            options: ["played", "play", "plays", "playing"],
+            answer: "played",
+            success: "Muito bem. 'Yesterday' indica passado.",
+            help: "No passado: played.",
+            phrase: "Yesterday, I played soccer."
+          },
+          {
+            title: "Go no presente",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["go", "school.", "I", "to"],
+            answer: "I go to school.",
+            success: "Boa. 'Go' é o presente com 'I'.",
+            help: "Ordem correta: I go to school.",
+            phrase: "I go to school."
+          },
+          {
+            title: "Go no passado",
+            instruction: "Qual é o passado de 'go'?",
+            type: "choice",
+            options: ["went", "goed", "goes", "going"],
+            answer: "went",
+            success: "Perfeito. 'Go' vira 'went' no passado.",
+            help: "O passado de 'go' é 'went'.",
+            phrase: "I went to school yesterday."
+          },
+          {
+            title: "Eat no presente",
+            instruction: "Escreva em inglês: Eu como breakfast.",
+            type: "text",
+            placeholder: "Use I + verbo",
+            accepted: ["i eat breakfast"],
+            success: "Excelente. 'Eat' é comer.",
+            help: "Escreva: I eat breakfast.",
+            phrase: "I eat breakfast."
+          },
+          {
+            title: "Eat no passado",
+            instruction: "Complete: Last night, I ___ pasta.",
+            type: "choice",
+            options: ["ate", "eat", "eated", "eats"],
+            answer: "ate",
+            success: "Muito bem. 'Eat' vira 'ate'.",
+            help: "No passado: ate.",
+            phrase: "Last night, I ate pasta."
+          },
+          {
+            title: "Study no presente",
+            instruction: "Complete: She ___ English every day.",
+            type: "choice",
+            options: ["studies", "study", "studied", "studying"],
+            answer: "studies",
+            success: "Isso. Com 'she' no presente, usamos 'studies'.",
+            help: "A resposta correta é: studies.",
+            phrase: "She studies English every day."
+          },
+          {
+            title: "Study no passado",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["studied", "yesterday.", "I", "English"],
+            answer: "I studied English yesterday.",
+            success: "Ótimo. 'Studied' mostra passado.",
+            help: "Ordem correta: I studied English yesterday.",
+            phrase: "I studied English yesterday."
+          },
+          {
+            title: "Have no presente",
+            instruction: "Qual frase está no presente?",
+            type: "choice",
+            options: ["I have a notebook.", "I had a notebook yesterday.", "I went home.", "I played a game."],
+            answer: "I have a notebook.",
+            success: "Correto. 'Have' está no presente.",
+            help: "Presente: I have a notebook.",
+            phrase: "I have a notebook."
+          },
+          {
+            title: "Have no passado",
+            instruction: "Escreva o passado de 'have'.",
+            type: "text",
+            placeholder: "Uma palavra",
+            accepted: ["had"],
+            success: "Perfeito. 'Have' vira 'had'.",
+            help: "O passado de 'have' é 'had'.",
+            phrase: "I had a great day."
+          }
+        ]
+      },
+      {
+        id: "verbs2",
+        name: "Verbos presente e passado - Parte 2",
+        shortName: "Verbos 2",
+        icon: "V2",
+        color: "#ef476f",
+        intro: "Praticar mais verbos diferentes no presente e no passado.",
+        exercises: [
+          {
+            title: "Read no presente",
+            instruction: "Complete: I ___ a book every night.",
+            type: "choice",
+            options: ["read", "readed", "reads", "reading"],
+            answer: "read",
+            success: "Muito bem. No presente com 'I', usamos 'read'.",
+            help: "A resposta correta é: read.",
+            phrase: "I read a book every night."
+          },
+          {
+            title: "Read no passado",
+            instruction: "Complete: Yesterday, I ___ a comic book.",
+            type: "choice",
+            options: ["read", "readed", "reads", "reading"],
+            answer: "read",
+            success: "Correto. 'Read' escreve igual no passado, mas o som muda.",
+            help: "O passado de 'read' também se escreve: read.",
+            phrase: "Yesterday, I read a comic book."
+          },
+          {
+            title: "Write no presente",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["write", "stories.", "I"],
+            answer: "I write stories.",
+            success: "Boa. 'Write' significa escrever.",
+            help: "Ordem correta: I write stories.",
+            phrase: "I write stories."
+          },
+          {
+            title: "Write no passado",
+            instruction: "Qual é o passado de 'write'?",
+            type: "choice",
+            options: ["wrote", "writed", "writes", "writing"],
+            answer: "wrote",
+            success: "Perfeito. 'Write' vira 'wrote'.",
+            help: "O passado de 'write' é 'wrote'.",
+            phrase: "I wrote a story yesterday."
+          },
+          {
+            title: "Make no presente",
+            instruction: "Escreva em inglês: Eu faço um bolo.",
+            type: "text",
+            placeholder: "Use I + verbo",
+            accepted: ["i make a cake"],
+            success: "Excelente. 'Make' é fazer/criar algo.",
+            help: "Escreva: I make a cake.",
+            phrase: "I make a cake."
+          },
+          {
+            title: "Make no passado",
+            instruction: "Complete: Last weekend, I ___ cookies.",
+            type: "choice",
+            options: ["made", "make", "maked", "makes"],
+            answer: "made",
+            success: "Muito bem. 'Make' vira 'made'.",
+            help: "No passado: made.",
+            phrase: "Last weekend, I made cookies."
+          },
+          {
+            title: "Take no presente",
+            instruction: "Complete: She ___ photos.",
+            type: "choice",
+            options: ["takes", "take", "took", "taking"],
+            answer: "takes",
+            success: "Isso. Com 'she' no presente, usamos 'takes'.",
+            help: "A resposta correta é: takes.",
+            phrase: "She takes photos."
+          },
+          {
+            title: "Take no passado",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["a", "took", "photo.", "I"],
+            answer: "I took a photo.",
+            success: "Ótimo. 'Take' vira 'took' no passado.",
+            help: "Ordem correta: I took a photo.",
+            phrase: "I took a photo."
+          },
+          {
+            title: "Come no presente",
+            instruction: "Qual frase está no presente?",
+            type: "choice",
+            options: ["I come home at five.", "I came home yesterday.", "I wrote a letter.", "I made lunch."],
+            answer: "I come home at five.",
+            success: "Correto. 'Come' está no presente.",
+            help: "Presente: I come home at five.",
+            phrase: "I come home at five."
+          },
+          {
+            title: "Come no passado",
+            instruction: "Escreva o passado de 'come'.",
+            type: "text",
+            placeholder: "Uma palavra",
+            accepted: ["came"],
+            success: "Perfeito. 'Come' vira 'came'.",
+            help: "O passado de 'come' é 'came'.",
+            phrase: "I came home early."
+          }
+        ]
+      },
+      {
+        id: "verbs3",
+        name: "Verbos presente e passado - Parte 3",
+        shortName: "Verbos 3",
+        icon: "V3",
+        color: "#06b6d4",
+        intro: "Aprender verbos novos para falar de ideias, pessoas e ações.",
+        exercises: [
+          {
+            title: "See no presente",
+            instruction: "Complete: I ___ my friends at school.",
+            type: "choice",
+            options: ["see", "saw", "sees", "seeing"],
+            answer: "see",
+            success: "Muito bem. 'See' significa ver.",
+            help: "A resposta correta é: see.",
+            phrase: "I see my friends at school."
+          },
+          {
+            title: "See no passado",
+            instruction: "Complete: Yesterday, I ___ a movie.",
+            type: "choice",
+            options: ["saw", "see", "seed", "sees"],
+            answer: "saw",
+            success: "Correto. 'See' vira 'saw'.",
+            help: "No passado: saw.",
+            phrase: "Yesterday, I saw a movie."
+          },
+          {
+            title: "Buy no presente",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["buy", "snacks.", "I"],
+            answer: "I buy snacks.",
+            success: "Boa. 'Buy' significa comprar.",
+            help: "Ordem correta: I buy snacks.",
+            phrase: "I buy snacks."
+          },
+          {
+            title: "Buy no passado",
+            instruction: "Qual é o passado de 'buy'?",
+            type: "choice",
+            options: ["bought", "buyed", "buys", "buying"],
+            answer: "bought",
+            success: "Perfeito. 'Buy' vira 'bought'.",
+            help: "O passado de 'buy' é 'bought'.",
+            phrase: "I bought a notebook."
+          },
+          {
+            title: "Sleep no presente",
+            instruction: "Escreva em inglês: Eu durmo bem.",
+            type: "text",
+            placeholder: "Use I + verbo",
+            accepted: ["i sleep well"],
+            success: "Excelente. 'Sleep' significa dormir.",
+            help: "Escreva: I sleep well.",
+            phrase: "I sleep well."
+          },
+          {
+            title: "Sleep no passado",
+            instruction: "Complete: Last night, I ___ well.",
+            type: "choice",
+            options: ["slept", "sleep", "sleeped", "sleeps"],
+            answer: "slept",
+            success: "Muito bem. 'Sleep' vira 'slept'.",
+            help: "No passado: slept.",
+            phrase: "Last night, I slept well."
+          },
+          {
+            title: "Run no presente",
+            instruction: "Complete: He ___ fast.",
+            type: "choice",
+            options: ["runs", "run", "ran", "running"],
+            answer: "runs",
+            success: "Isso. Com 'he' no presente, usamos 'runs'.",
+            help: "A resposta correta é: runs.",
+            phrase: "He runs fast."
+          },
+          {
+            title: "Run no passado",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["ran", "park.", "I", "in", "the"],
+            answer: "I ran in the park.",
+            success: "Ótimo. 'Run' vira 'ran'.",
+            help: "Ordem correta: I ran in the park.",
+            phrase: "I ran in the park."
+          },
+          {
+            title: "Drink no presente",
+            instruction: "Qual frase está no presente?",
+            type: "choice",
+            options: ["I drink water.", "I drank juice yesterday.", "I bought water.", "I slept well."],
+            answer: "I drink water.",
+            success: "Correto. 'Drink' está no presente.",
+            help: "Presente: I drink water.",
+            phrase: "I drink water."
+          },
+          {
+            title: "Drink no passado",
+            instruction: "Escreva o passado de 'drink'.",
+            type: "text",
+            placeholder: "Uma palavra",
+            accepted: ["drank"],
+            success: "Perfeito. 'Drink' vira 'drank'.",
+            help: "O passado de 'drink' é 'drank'.",
+            phrase: "I drank orange juice."
+          }
+        ]
+      },
+      {
+        id: "grammar",
+        name: "Gramática",
+        shortName: "Gramática",
+        icon: "GRAM",
+        color: "#8b5cf6",
+        intro: "Treinar estruturas importantes sem complicar.",
+        exercises: [
+          {
+            title: "A ou an",
+            instruction: "Complete: I have ___ apple.",
+            type: "choice",
+            options: ["an", "a", "the", "are"],
+            answer: "an",
+            success: "Muito bem. Antes de som de vogal, usamos 'an'.",
+            help: "Apple começa com som de vogal: an apple.",
+            phrase: "I have an apple."
+          },
+          {
+            title: "A antes de consoante",
+            instruction: "Complete: She has ___ dog.",
+            type: "choice",
+            options: ["a", "an", "are", "the an"],
+            answer: "a",
+            success: "Correto. Antes de som de consoante, usamos 'a'.",
+            help: "Dog começa com som de consoante: a dog.",
+            phrase: "She has a dog."
+          },
+          {
+            title: "There is",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["a", "is", "There", "book."],
+            answer: "There is a book.",
+            success: "Boa. 'There is' fala de uma coisa.",
+            help: "Ordem correta: There is a book.",
+            phrase: "There is a book."
+          },
+          {
+            title: "There are",
+            instruction: "Complete: There ___ three pencils.",
+            type: "choice",
+            options: ["are", "is", "am", "do"],
+            answer: "are",
+            success: "Isso. Para plural, usamos 'There are'.",
+            help: "A frase é: There are three pencils.",
+            phrase: "There are three pencils."
+          },
+          {
+            title: "My ou your",
+            instruction: "Qual frase significa: Meu livro é azul?",
+            type: "choice",
+            options: ["My book is blue.", "Your book is blue.", "Me book is blue.", "I book blue."],
+            answer: "My book is blue.",
+            success: "Perfeito. 'My' significa meu/minha.",
+            help: "Use: My book is blue.",
+            phrase: "My book is blue."
+          },
+          {
+            title: "He ou she",
+            instruction: "Complete: Ana is my friend. ___ is funny.",
+            type: "choice",
+            options: ["She", "He", "It", "They"],
+            answer: "She",
+            success: "Muito bem. Para Ana, usamos 'she'.",
+            help: "A resposta correta é: She.",
+            phrase: "She is funny."
+          },
+          {
+            title: "Can",
+            instruction: "Escreva em inglês: Eu posso nadar.",
+            type: "text",
+            placeholder: "Use can",
+            accepted: ["i can swim"],
+            success: "Ótimo. Depois de 'can', usamos o verbo base.",
+            help: "Escreva: I can swim.",
+            phrase: "I can swim."
+          },
+          {
+            title: "Don't",
+            instruction: "Complete: I ___ like onions.",
+            type: "choice",
+            options: ["don't", "doesn't", "am not", "isn't"],
+            answer: "don't",
+            success: "Correto. Com 'I', usamos 'don't'.",
+            help: "A frase é: I don't like onions.",
+            phrase: "I don't like onions."
+          },
+          {
+            title: "Doesn't",
+            instruction: "Complete: He ___ play tennis.",
+            type: "choice",
+            options: ["doesn't", "don't", "isn't", "aren't"],
+            answer: "doesn't",
+            success: "Muito bem. Com 'he', usamos 'doesn't'.",
+            help: "A frase é: He doesn't play tennis.",
+            phrase: "He doesn't play tennis."
+          },
+          {
+            title: "Ordem da frase",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["happy.", "am", "I"],
+            answer: "I am happy.",
+            success: "Perfeito. Sujeito + verbo + complemento.",
+            help: "Ordem correta: I am happy.",
+            phrase: "I am happy."
+          }
+        ]
+      },
+      {
+        id: "vocabulary",
+        name: "Vocabulário",
+        shortName: "Vocabulário",
+        icon: "WORDS",
+        color: "#f59e0b",
+        intro: "Aprender palavras úteis para escola, casa e viagem.",
+        exercises: [
+          {
+            title: "School",
+            instruction: "O que significa 'school'?",
+            type: "choice",
+            options: ["Escola", "Casa", "Praia", "Janela"],
+            answer: "Escola",
+            success: "Certo. 'School' é escola.",
+            help: "School significa escola.",
+            phrase: "I go to school."
+          },
+          {
+            title: "Family",
+            instruction: "Qual palavra significa família?",
+            type: "choice",
+            options: ["Family", "Friend", "Food", "Floor"],
+            answer: "Family",
+            success: "Muito bem. 'Family' é família.",
+            help: "Família em inglês é family.",
+            phrase: "My family is kind."
+          },
+          {
+            title: "Friend",
+            instruction: "Escreva em inglês: amigo/amiga.",
+            type: "text",
+            placeholder: "Uma palavra",
+            accepted: ["friend"],
+            success: "Perfeito. 'Friend' serve para amigo ou amiga.",
+            help: "Escreva: friend.",
+            phrase: "She is my friend."
+          },
+          {
+            title: "Happy",
+            instruction: "Qual palavra significa feliz?",
+            type: "choice",
+            options: ["Happy", "Hungry", "Tired", "Small"],
+            answer: "Happy",
+            success: "Isso. 'Happy' é feliz.",
+            help: "Feliz em inglês é happy.",
+            phrase: "I am happy."
+          },
+          {
+            title: "Hungry",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["am", "hungry.", "I"],
+            answer: "I am hungry.",
+            success: "Boa. 'Hungry' significa com fome.",
+            help: "Ordem correta: I am hungry.",
+            phrase: "I am hungry."
+          },
+          {
+            title: "Weather",
+            instruction: "Qual palavra significa chuva?",
+            type: "choice",
+            options: ["Rain", "Sun", "Wind", "Snow"],
+            answer: "Rain",
+            success: "Muito bem. 'Rain' é chuva.",
+            help: "Chuva em inglês é rain.",
+            phrase: "It is raining today."
+          },
+          {
+            title: "Colors",
+            instruction: "Escreva em inglês: azul.",
+            type: "text",
+            placeholder: "Uma palavra",
+            accepted: ["blue"],
+            success: "Ótimo. Blue é uma palavra essencial.",
+            help: "Azul em inglês é blue.",
+            phrase: "My notebook is blue."
+          },
+          {
+            title: "Food",
+            instruction: "Qual palavra significa maçã?",
+            type: "choice",
+            options: ["Apple", "Orange", "Bread", "Cheese"],
+            answer: "Apple",
+            success: "Correto. 'Apple' é maçã.",
+            help: "Maçã em inglês é apple.",
+            phrase: "I eat an apple."
+          },
+          {
+            title: "Places",
+            instruction: "Qual palavra significa biblioteca?",
+            type: "choice",
+            options: ["Library", "Kitchen", "Garden", "Bedroom"],
+            answer: "Library",
+            success: "Perfeito. 'Library' é biblioteca.",
+            help: "Biblioteca em inglês é library.",
+            phrase: "The library is quiet."
+          },
+          {
+            title: "Feelings",
+            instruction: "Toque nas palavras na ordem certa.",
+            type: "build",
+            words: ["feel", "today.", "great", "I"],
+            answer: "I feel great today.",
+            success: "Excelente. 'Great' quer dizer ótimo/ótima.",
+            help: "Ordem correta: I feel great today.",
+            phrase: "I feel great today."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "natiEnglishClubProgress";
+    const LEGACY_CATEGORY_IDS = ["questions", "answers", "verbs", "grammar", "vocabulary"];
+    let currentCategory = 0;
+    let currentExercise = 0;
+    let selected = "";
+    let builtWords = [];
+    let progress = loadProgress();
+
+    const root = document.documentElement;
+    const categoryList = document.getElementById("categoryList");
+    const categoryStat = document.getElementById("categoryStat");
+    const exerciseStat = document.getElementById("exerciseStat");
+    const scoreStat = document.getElementById("scoreStat");
+    const totalStat = document.getElementById("totalStat");
+    const categoryPill = document.getElementById("categoryPill");
+    const questionCount = document.getElementById("questionCount");
+    const progressBar = document.getElementById("progressBar");
+    const picture = document.getElementById("picture");
+    const questionTitle = document.getElementById("questionTitle");
+    const instruction = document.getElementById("instruction");
+    const answerArea = document.getElementById("answerArea");
+    const feedback = document.getElementById("feedback");
+    const practicePhrase = document.getElementById("practicePhrase");
+    const checkBtn = document.getElementById("checkBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const listenBtn = document.getElementById("listenBtn");
+    const exerciseView = document.getElementById("exerciseView");
+    const finishView = document.getElementById("finishView");
+    const finishTitle = document.getElementById("finishTitle");
+    const finishText = document.getElementById("finishText");
+    const nextCategoryBtn = document.getElementById("nextCategoryBtn");
+    const repeatCategoryBtn = document.getElementById("repeatCategoryBtn");
+    const soundToggle = document.getElementById("soundToggle");
+    const confettiLayer = document.getElementById("confettiLayer");
+
+    function loadProgress() {
+      const empty = categories.map(category => ({
+        id: category.id,
+        answered: Array(category.exercises.length).fill(false),
+        score: 0
+      }));
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!saved || !Array.isArray(saved.categories)) return { categories: empty };
+        return {
+          categories: categories.map((category, index) => {
+            const legacyIndex = LEGACY_CATEGORY_IDS.indexOf(category.id);
+            const savedCategory = saved.categories.find(item => item && item.id === category.id)
+              || (legacyIndex >= 0 ? saved.categories[legacyIndex] : null)
+              || {};
+            const answered = Array.isArray(savedCategory.answered)
+              ? category.exercises.map((_, answerIndex) => Boolean(savedCategory.answered[answerIndex]))
+              : Array(category.exercises.length).fill(false);
+            return {
+              id: category.id,
+              answered,
+              score: answered.filter(Boolean).length
+            };
+          })
+        };
+      } catch (error) {
+        return { categories: empty };
+      }
+    }
+
+    function saveProgress() {
+      const categoriesToSave = progress.categories.map((categoryProgress, index) => ({
+        id: categories[index].id,
+        answered: categoryProgress.answered,
+        score: categoryProgress.score
+      }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ categories: categoriesToSave }));
+    }
+
+    function normalize(value) {
+      return value.trim().toLowerCase().replace(/[.!?]/g, "").replace(/\s+/g, " ");
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function getCategory() {
+      return categories[currentCategory];
+    }
+
+    function getExercise() {
+      return getCategory().exercises[currentExercise];
+    }
+
+    function getCategoryProgress() {
+      return progress.categories[currentCategory];
+    }
+
+    function totalScore() {
+      return progress.categories.reduce((sum, category) => sum + category.score, 0);
+    }
+
+    function totalExercises() {
+      return categories.reduce((sum, category) => sum + category.exercises.length, 0);
+    }
+
+    function speakEnglish(text) {
+      if (!soundToggle.checked || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.78;
+      utterance.pitch = 1.12;
+
+      const voices = window.speechSynthesis.getVoices();
+      const englishVoices = voices.filter(voice => voice.lang && voice.lang.toLowerCase().startsWith("en"));
+      const friendlyVoice = englishVoices.find(voice => {
+        const name = voice.name.toLowerCase();
+        return name.includes("jenny") || name.includes("aria") || name.includes("samantha") || name.includes("zira") || name.includes("female");
+      });
+      utterance.voice = friendlyVoice || englishVoices.find(voice => voice.lang === "en-US") || englishVoices[0] || null;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function renderCategories() {
+      categoryList.innerHTML = categories.map((category, index) => {
+        const categoryProgress = progress.categories[index];
+        const active = index === currentCategory ? "active" : "";
+        return `
+          <button class="category-btn ${active}" type="button" data-category="${index}" style="--category-color: ${category.color}">
+            <span class="category-icon">${category.icon}</span>
+            <span>
+              <span class="category-name">${category.name}</span>
+              <span class="category-meta">${category.intro}</span>
+            </span>
+            <span class="category-score">${categoryProgress.score}/10</span>
+          </button>
+        `;
+      }).join("");
+
+      categoryList.querySelectorAll(".category-btn").forEach(button => {
+        button.addEventListener("click", () => selectCategory(Number(button.dataset.category)));
+      });
+    }
+
+    function selectCategory(index) {
+      currentCategory = index;
+      currentExercise = firstUnansweredExercise(index);
+      renderExercise();
+      document.querySelector(".exercise-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function firstUnansweredExercise(categoryIndex) {
+      const index = progress.categories[categoryIndex].answered.findIndex(answered => !answered);
+      return index === -1 ? 0 : index;
+    }
+
+    function renderExercise() {
+      const category = getCategory();
+      const exercise = getExercise();
+      selected = "";
+      builtWords = [];
+
+      root.style.setProperty("--category-color", category.color);
+      exerciseView.style.display = "block";
+      finishView.classList.remove("show");
+      categoryStat.textContent = category.shortName;
+      exerciseStat.textContent = `${currentExercise + 1} / ${category.exercises.length}`;
+      scoreStat.textContent = progress.categories[currentCategory].score;
+      totalStat.textContent = `${totalScore()} / ${totalExercises()}`;
+      categoryPill.textContent = category.name;
+      questionCount.textContent = `${currentExercise + 1} de ${category.exercises.length}`;
+      progressBar.style.width = `${(currentExercise / category.exercises.length) * 100}%`;
+      picture.textContent = category.icon;
+      questionTitle.textContent = exercise.title;
+      instruction.textContent = exercise.instruction;
+      practicePhrase.textContent = exercise.phrase;
+      feedback.className = "feedback";
+      feedback.textContent = "Escolha uma resposta e toque em \"Verificar\".";
+      nextBtn.disabled = true;
+      checkBtn.disabled = false;
+      clearBtn.disabled = false;
+
+      if (exercise.type === "choice") {
+        answerArea.innerHTML = `
+          <div class="options">
+            ${exercise.options.map(option => `<button class="option" type="button" data-value="${escapeHtml(option)}">${option}</button>`).join("")}
+          </div>
+        `;
+        answerArea.querySelectorAll(".option").forEach(button => {
+          button.addEventListener("click", () => {
+            selected = button.dataset.value;
+            speakEnglish(selected);
+            answerArea.querySelectorAll(".option").forEach(option => option.classList.remove("selected"));
+            button.classList.add("selected");
+          });
+        });
+      }
+
+      if (exercise.type === "text") {
+        answerArea.innerHTML = `
+          <div class="typed-answer">
+            <label for="typedInput">Sua resposta</label>
+            <input id="typedInput" type="text" placeholder="${exercise.placeholder}" autocomplete="off">
+          </div>
+        `;
+        document.getElementById("typedInput").focus();
+      }
+
+      if (exercise.type === "build") {
+        answerArea.innerHTML = `
+          <div class="sentence-box" id="sentenceBox">Toque nas palavras para montar a frase.</div>
+          <div class="word-bank">
+            ${exercise.words.map(word => `<button class="word-chip" type="button" data-word="${escapeHtml(word)}">${word}</button>`).join("")}
+          </div>
+        `;
+        answerArea.querySelectorAll(".word-chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            builtWords.push(chip.dataset.word);
+            speakEnglish(chip.dataset.word);
+            chip.classList.add("used");
+            updateSentenceBox();
+          });
+        });
+      }
+
+      renderCategories();
+    }
+
+    function updateSentenceBox() {
+      const sentenceBox = document.getElementById("sentenceBox");
+      sentenceBox.textContent = builtWords.length ? builtWords.join(" ") : "Toque nas palavras para montar a frase.";
+    }
+
+    function getCurrentAnswer() {
+      const exercise = getExercise();
+      if (exercise.type === "choice") return selected;
+      if (exercise.type === "text") return document.getElementById("typedInput").value;
+      return builtWords.join(" ");
+    }
+
+    function isCorrect() {
+      const exercise = getExercise();
+      const answer = getCurrentAnswer();
+      if (!answer.trim()) return false;
+      if (exercise.type === "text") {
+        return exercise.accepted.some(value => normalize(value) === normalize(answer));
+      }
+      return normalize(answer) === normalize(exercise.answer);
+    }
+
+    function checkAnswer() {
+      const exercise = getExercise();
+      const answer = getCurrentAnswer();
+      if (!answer.trim()) {
+        feedback.className = "feedback bad";
+        feedback.textContent = "Primeiro escolha ou escreva uma resposta.";
+        return;
+      }
+
+      if (isCorrect()) {
+        feedback.className = "feedback good";
+        feedback.textContent = exercise.success;
+        if (!progress.categories[currentCategory].answered[currentExercise]) {
+          progress.categories[currentCategory].answered[currentExercise] = true;
+          progress.categories[currentCategory].score += 1;
+          saveProgress();
+        }
+        markChoiceOptions();
+        launchConfetti();
+        speakEnglish(exercise.phrase);
+        scoreStat.textContent = progress.categories[currentCategory].score;
+        totalStat.textContent = `${totalScore()} / ${totalExercises()}`;
+        progressBar.style.width = `${((currentExercise + 1) / getCategory().exercises.length) * 100}%`;
+        nextBtn.disabled = false;
+        checkBtn.disabled = true;
+        clearBtn.disabled = true;
+        renderCategories();
+        return;
+      }
+
+      feedback.className = "feedback bad";
+      feedback.textContent = `Quase. ${exercise.help}`;
+      markChoiceOptions();
+    }
+
+    function markChoiceOptions() {
+      const exercise = getExercise();
+      if (exercise.type !== "choice") return;
+      answerArea.querySelectorAll(".option").forEach(option => {
+        option.classList.toggle("correct", normalize(option.dataset.value) === normalize(exercise.answer));
+        option.classList.toggle("wrong", option.dataset.value === selected && normalize(selected) !== normalize(exercise.answer));
+      });
+    }
+
+    function clearAnswer() {
+      const exercise = getExercise();
+      selected = "";
+      builtWords = [];
+      feedback.className = "feedback";
+      feedback.textContent = "Escolha uma resposta e toque em \"Verificar\".";
+      nextBtn.disabled = true;
+
+      if (exercise.type === "choice") {
+        answerArea.querySelectorAll(".option").forEach(option => option.classList.remove("selected", "correct", "wrong"));
+      }
+
+      if (exercise.type === "text") {
+        const input = document.getElementById("typedInput");
+        input.value = "";
+        input.focus();
+      }
+
+      if (exercise.type === "build") {
+        answerArea.querySelectorAll(".word-chip").forEach(chip => chip.classList.remove("used"));
+        updateSentenceBox();
+      }
+    }
+
+    function nextExercise() {
+      const category = getCategory();
+      if (currentExercise < category.exercises.length - 1) {
+        currentExercise += 1;
+        renderExercise();
+        return;
+      }
+      showCategoryFinish();
+    }
+
+    function showCategoryFinish() {
+      const category = getCategory();
+      exerciseView.style.display = "none";
+      finishView.classList.add("show");
+      finishTitle.textContent = `${category.name} completa`;
+      finishText.textContent = `Nati fez ${progress.categories[currentCategory].score} de ${category.exercises.length} estrelas nesta categoria. ${category.intro}`;
+      categoryStat.textContent = category.shortName;
+      exerciseStat.textContent = `${category.exercises.length} / ${category.exercises.length}`;
+      scoreStat.textContent = progress.categories[currentCategory].score;
+      totalStat.textContent = `${totalScore()} / ${totalExercises()}`;
+      nextCategoryBtn.style.display = currentCategory < categories.length - 1 ? "inline-flex" : "none";
+      launchConfetti(34);
+    }
+
+    function resetCategory(categoryIndex) {
+      progress.categories[categoryIndex] = {
+        id: categories[categoryIndex].id,
+        answered: Array(categories[categoryIndex].exercises.length).fill(false),
+        score: 0
+      };
+      saveProgress();
+    }
+
+    function resetAll() {
+      progress = {
+        categories: categories.map(category => ({
+          id: category.id,
+          answered: Array(category.exercises.length).fill(false),
+          score: 0
+        }))
+      };
+      saveProgress();
+      currentCategory = 0;
+      currentExercise = 0;
+      renderExercise();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function launchConfetti(amount = 22) {
+      const colors = ["#ff6b6b", "#ffd166", "#0f9f8f", "#2563eb", "#8b5cf6", "#ff9f1c"];
+      for (let index = 0; index < amount; index += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.setProperty("--piece-color", colors[index % colors.length]);
+        piece.style.animationDelay = `${Math.random() * 180}ms`;
+        piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+        confettiLayer.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 1300);
+      }
+    }
+
+    document.getElementById("startBtn").addEventListener("click", event => {
+      event.preventDefault();
+      document.getElementById("practice").scrollIntoView({ behavior: "smooth", block: "start" });
+      window.location.hash = "practice";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+    checkBtn.addEventListener("click", checkAnswer);
+    clearBtn.addEventListener("click", clearAnswer);
+    nextBtn.addEventListener("click", nextExercise);
+    listenBtn.addEventListener("click", () => speakEnglish(getExercise().phrase));
+    repeatCategoryBtn.addEventListener("click", () => {
+      resetCategory(currentCategory);
+      currentExercise = 0;
+      renderExercise();
+    });
+    nextCategoryBtn.addEventListener("click", () => {
+      if (currentCategory < categories.length - 1) {
+        currentCategory += 1;
+        currentExercise = firstUnansweredExercise(currentCategory);
+        renderExercise();
+      }
+    });
+    soundToggle.addEventListener("change", () => {
+      if (!soundToggle.checked && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !checkBtn.disabled && exerciseView.style.display !== "none") {
+        checkAnswer();
+      }
+    });
+
+    renderExercise();
+  </script>
+</body>
+</html>
